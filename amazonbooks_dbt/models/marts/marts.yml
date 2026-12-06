@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: dim_user
+    columns:
+      - name: user_key
+        data_tests: [unique, not_null]
+  - name: dim_book
+    columns:
+      - name: book_key
+        data_tests: [unique, not_null]
+  - name: dim_date
+    columns:
+      - name: date_id
+        data_tests: [unique, not_null]
+  - name: dim_time
+    columns:
+      - name: time_id
+        data_tests: [unique, not_null]
+  - name: fact_rating
+    columns:
+      - name: rating_id
+        data_tests: [unique, not_null]
+      - name: user_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_user')
+                field: user_key
+      - name: book_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_book')
+                field: book_key
+      - name: date_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_id
+      - name: time_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_time')
+                field: time_id
