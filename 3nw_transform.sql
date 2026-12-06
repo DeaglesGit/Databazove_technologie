@@ -120,7 +120,7 @@ CREATE TABLE IF NOT EXISTS gold.dim_time (
 );
 
 CREATE TABLE IF NOT EXISTS gold.fact_order (
-    order_detail_id INT PRIMARY KEY,
+    orderdetail_id INT PRIMARY KEY,
     order_id INT NOT NULL,
     quantity INT NOT NULL,
     product_price DECIMAL(10,2) NOT NULL,
@@ -241,11 +241,11 @@ INSERT INTO gold.dim_shipper (shipper_id, shipper_name)
     SELECT shipper_id, shipper_name
     FROM silver.stg_shippers ORDER BY shipper_id;
 
-INSERT INTO gold.fact_order (order_detail_id, order_id, quantity, product_price,
+INSERT INTO gold.fact_order (orderdetail_id, order_id, quantity, product_price,
                              dim_shipper_shipper_id, dim_employee_employee_id,
                              dim_date_date_id, dim_product_product_id, dim_time_time_id,
                              dim_customer_customer_id, dim_supplier_supplier_id)
-    SELECT od.order_detail_id,
+    SELECT od.orderdetail_id,
            od.order_id,
            od.quantity,
            p.price,
@@ -256,7 +256,7 @@ INSERT INTO gold.fact_order (order_detail_id, order_id, quantity, product_price,
            TO_CHAR(o.order_date, 'HH24MISS')::INT,
            o.customer_id,
            p.supplier_id
-    FROM silver.stg_order_details od
+    FROM silver.stg_orderdetails od
     JOIN silver.stg_orders o ON o.order_id = od.order_id
     JOIN silver.stg_products p ON p.product_id = od.product_id
-    ORDER BY od.order_detail_id;
+    ORDER BY od.orderdetail_id;

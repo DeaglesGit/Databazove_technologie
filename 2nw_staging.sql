@@ -34,12 +34,12 @@ CREATE OR REPLACE VIEW silver.stg_orders AS
            shipper_id
     FROM bronze.orders;
 
-CREATE OR REPLACE VIEW silver.stg_order_details AS
-    SELECT order_detail_id,
+CREATE OR REPLACE VIEW silver.stg_orderdetails AS
+    SELECT orderdetail_id,
            order_id,
            product_id,
            quantity
-    FROM bronze.order_details;
+    FROM bronze.orderdetails;
 
 CREATE OR REPLACE VIEW silver.stg_products AS
     SELECT product_id,
